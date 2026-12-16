@@ -26,13 +26,9 @@ include { MULTIQC } from './modules/multiqc'
 
 // Define pipeline parameters
 // See https://docs.seqera.io/nextflow/workflow#parameters
-params {
-    help: Boolean               = false
-    input: Path                 = null
-    outdir: String              = null
-    multiqc_title: String?      = null
-    publish_dir_mode: String    = 'copy'
-}
+params.help   = false
+params.input  = null
+params.outdir = null
 
 def printInfo() {
     // Print pipeline info to the terminal and log
@@ -83,11 +79,8 @@ workflow {
     // Run the printInfo function to display pipeline info
     printInfo()
 
-    // Validate parameters
-    validateParameters(parameters_schema: "${projectDir}/nextflow_schema.json")
-
     // Show help message if --help is run or (||) a required parameter (input) is not provided
-    if ( params.help || !params.input ){
+    if ( params.help || !params.input || !params.outdir ){
         // Invoke the help function above and exit
         helpMessage()
         exit 1
@@ -96,6 +89,9 @@ workflow {
         // could validate path of all input files in list?
         // could validate indexes for reference exist?
     }
+
+    // Validate parameters
+    validateParameters(parameters_schema: "${projectDir}/nextflow_schema.json")
 
     // If none of the above are a problem, then run the workflow
 
@@ -121,38 +117,23 @@ workflow {
 
     MULTIQC(multiqc_in)
 
-    publish:
-    fastqc_logs = FASTQC.out.logs
-    multiqc_report = MULTIQC.out.report
-    multiqc_data = MULTIQC.out.data
-
-    onComplete:
     // Print a workflow execution summary
-    def summary = """
-    =======================================================================================
-    Workflow execution summary
-    =======================================================================================
+    workflow.onComplete = {
+        def summary = """
+        =======================================================================================
+        Workflow execution summary
+        =======================================================================================
 
-    Duration    : ${workflow.duration}
-    Success     : ${workflow.success}
-    workDir     : ${workflow.workDir}
-    Exit status : ${workflow.exitStatus}
-    results     : ${params.outdir}
+        Duration    : ${workflow.duration}
+        Success     : ${workflow.success}
+        workDir     : ${workflow.workDir}
+        Exit status : ${workflow.exitStatus}
+        results     : ${params.outdir}
 
-    =======================================================================================
-    """
-    log.info summary.replaceAll(/(^|\n)\s+/, '\n')
+        =======================================================================================
+        """
+        println summary.replaceAll(/(^|\n)\s+/, '\n')
 
-}
-
-output {
-    fastqc_logs {
-        path { _id, _logs -> "fastqc" }
     }
-    multiqc_report {
-        path { _report -> "multiqc" }
-    }
-    multiqc_data {
-        path { _data -> "multiqc" }
-    }
+
 }

@@ -2,6 +2,7 @@ process FASTQC {
     tag "${sample}"
     container 'quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0'
     label 'medium_job'
+    publishDir "${params.outdir}/fastqc", mode: "${params.publish_mode}"
 
     input:
     tuple val(sample), path(fastq_1), path(fastq_2)

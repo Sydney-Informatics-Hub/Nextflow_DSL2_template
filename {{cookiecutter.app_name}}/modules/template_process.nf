@@ -5,6 +5,7 @@ process generate_report {
     tag "${id}"
     container ''
     label 'small_job'
+    publishDir "${params.outdir}/template", mode: "${params.publish_mode}"
 
     // Define input
     // See: https://docs.seqera.io/nextflow/process#inputs

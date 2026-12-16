@@ -26,11 +26,6 @@
                     "format": "directory-path",
                     "description": "The output directory where the results will be saved.",
                     "fa_icon": "fas fa-folder-open"
-                },
-                "multiqc_title": {
-                    "type": "string",
-                    "description": "MultiQC report title. Printed as page header, used for filename if not otherwise specified.",
-                    "fa_icon": "fas fa-file-signature"
                 }
             }
         },
@@ -47,20 +42,56 @@
                     "fa_icon": "fas fa-question-circle",
                     "hidden": true
                 },
-                "publish_dir_mode": {
+                "publish_mode": {
                     "type": "string",
                     "default": "copy",
                     "description": "Method used to save pipeline results to output directory.",
-                    "help_text": "The Nextflow `publishDir` option specifies which intermediate files should be saved to the output directory. This option tells the pipeline what method should be used to move these files. See [Nextflow docs](https://docs.seqera.io/nextflow/reference/process#publishdir) for details.",
+                    "help_text": "Sets Nextflow's `publishDir` mode, which specifies how output files should be moved to the final output directory, e.g. by copying or via symlink.",
                     "fa_icon": "fas fa-copy",
                     "enum": ["symlink", "rellink", "link", "copy", "copyNoFollow", "move"],
                     "hidden": true
-                }
-            },
-            "patternProperties": {
-                "^pattern_[a-z]+$": {
+                },
+                "report_suffix": {
                     "type": "string",
-                    "description": "A pattern property parameter"
+                    "description": "A suffix to add to the report filenames. Defaults to the current timestamp in `yyyy-MM-dd_HH-mm-ss` format.",
+                    "hidden": true
+                }
+            }
+        },
+        "gadi_options": {
+            "title": "Gadi options",
+            "type": "object",
+            "fa_icon": "fas fa-file-import",
+            "description": "Options specific to running on NCI's Gadi HPC.",
+            "help_text": "These options are only for running the pipeline on NCI's Gadi HPC. They will not work with other executors.",
+            "properties": {
+                "gadi_account": {
+                    "type": "string",
+                    "description": "The NCI project to use when submitting jobs to Gadi.",
+                    "help_text": "Sets the NCI project to use when submitting jobs. Set to your default project (`${PROJECT}`) if not supplied.",
+                    "fa_icon": "fas fa-copy",
+                    "hidden": true
+                },
+                "gadi_storage": {
+                    "type": "string",
+                    "description": "The Gadi filesystems to mount for each job.",
+                    "help_text": "Specifies which Gadi filesystesm to mount for each submitted job, e.g. `scratch/ab01+gdata/ab01`. Defaults to `/scratch/${PROJECT}`.",
+                    "fa_icon": "fas fa-copy",
+                    "hidden": true
+                },
+                "gadi_user": {
+                    "type": "string",
+                    "description": "The user account .",
+                    "help_text": "Sets the NCI project to use when submitting jobs. Defaults to your current username (`${USER}`).",
+                    "fa_icon": "fas fa-copy",
+                    "hidden": true
+                },
+                "singularity_cache_dir": {
+                    "type": "string",
+                    "description": "The directory to use for your Singularity cache.",
+                    "help_text": "Sets the directory to use for the Singularity cache. Defaults to `/scratch/${PROJECT}/${USER}/.nextflow/singularity`.",
+                    "fa_icon": "fas fa-copy",
+                    "hidden": true
                 }
             }
         }
@@ -71,6 +102,9 @@
         },
         {
             "$ref": "#/$defs/generic_options"
+        },
+        {
+            "$ref": "#/$defs/gadi_options"
         }
     ]
 }
