@@ -99,7 +99,7 @@ workflow {
     log.info paramsSummaryLog()
 
     // Show help message and exit immediately if --help is provided
-    if ( params.help ){
+    if ( params.help ) {
         // Invoke the nf-schema help function and exit
         log.info paramsHelp()
         exit(1, null)
