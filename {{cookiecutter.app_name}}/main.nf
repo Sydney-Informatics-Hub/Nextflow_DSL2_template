@@ -47,47 +47,6 @@ record SampleSheet {
     seq_centre: String?
 }
 
-// def printInfo() {
-//     // Print pipeline info to the terminal and log
-//     log.info """\
-
-//     =======================================================================================
-//     Name of the pipeline - nf
-//     =======================================================================================
-
-//     Created by <YOUR NAME>
-//     Find documentation @ https://sydney-informatics-hub.github.io/template-nf-guide/
-//     Cite this pipeline @ INSERT DOI
-
-//     =======================================================================================
-//     Workflow run parameters
-//     =======================================================================================
-//     input       : ${params.input}
-//     results     : ${params.outdir}
-//     workDir     : ${workflow.workDir}
-//     =======================================================================================
-
-//     """.stripIndent()
-// }
-
-// def helpMessage() {
-//     /// Help function
-//     // This is an example of how to set out the help function that
-//     // will be run if run command is incorrect or missing.
-//     log.info"""
-//     Usage:  nextflow run main.nf --input <samples.tsv>
-
-//     Required Arguments:
-
-//     --input     Specify full path and name of sample input file.
-
-//     Optional Arguments:
-
-//     --outdir    Specify path to output directory.
-
-//     """.stripIndent()
-// }
-
 // Define workflow structure.
 // See https://docs.seqera.io/nextflow/workflow
 workflow {
