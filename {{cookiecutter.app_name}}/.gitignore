@@ -1,6 +1,6 @@
 # Ignore nextflow cache and logs
 ./nextflow*
-work/ 
+work/
 .nextflow*
 .vscode/
 results/
@@ -8,3 +8,5 @@ work/
 test/vep/
 bin/*.o
 bin/*.e
+.nf-test.log
+.nf-test/tests/

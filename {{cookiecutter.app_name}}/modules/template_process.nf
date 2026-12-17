@@ -1,26 +1,38 @@
+// Enable typed syntax
+// See: https://docs.seqera.io/nextflow/process-typed
+nextflow.enable.types = true
+
 // Define the process
 process generate_report {
-	// Define directives 
-	// See: https://nextflow.io/docs/edge/process.html#processes
-	debug = false //turn to true to print command stdout to screen
-	tag "" 
-	publishDir "${params.outdir}/", mode: 'copy'
-  container '' 
+    // Define directives
+    // See: https://docs.seqera.io/nextflow/process#processes
+    tag "${meta.sample}"
+    container ''
+    label 'small_job'
 
-	// Define input 
-	// See: https://www.nextflow.io/docs/latest/process.html#inputs
-	input:
-	path("")
+    input:
 
-	// Define output(s)
-	// See: https://www.nextflow.io/docs/latest/process.html#outputs
-	output:
-	path("")
+    // Define input
+    // See: https://docs.seqera.io/nextflow/process-typed#inputs
+    tuple(meta: Record, infile: Path)
 
-	// Define code to execute 
-	// See: https://www.nextflow.io/docs/latest/process.html#script
-	script:
-	"""
+    stage:
 
-	"""
- }
+    // Define staging directives
+    // See: https://docs.seqera.io/nextflow/process-typed#stage-directives
+    stageAs infile, 'stageDir/*'
+
+    output:
+
+    // Define output(s)
+    // See: https://docs.seqera.io/nextflow/process-typed#outputs
+    out: Tuple = tuple(meta, file("${meta.sample}.output"))
+
+    script:
+
+    // Define code to execute
+    // See: https://docs.seqera.io/nextflow/process-typed#script
+    """
+    cp "${infile}" "${meta.sample}.output"
+    """
+}
