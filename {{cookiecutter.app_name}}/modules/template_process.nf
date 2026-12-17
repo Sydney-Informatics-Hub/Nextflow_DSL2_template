@@ -10,24 +10,28 @@ process generate_report {
     container ''
     label 'small_job'
 
+    input:
+
     // Define input
     // See: https://docs.seqera.io/nextflow/process-typed#inputs
-    input:
     tuple(meta: Record, infile: Path)
+
+    stage:
 
     // Define staging directives
     // See: https://docs.seqera.io/nextflow/process-typed#stage-directives
-    stage:
     stageAs infile, 'stageDir/*'
+
+    output:
 
     // Define output(s)
     // See: https://docs.seqera.io/nextflow/process-typed#outputs
-    output:
     out: Tuple = tuple(meta, file("${meta.sample}.output"))
+
+    script:
 
     // Define code to execute
     // See: https://docs.seqera.io/nextflow/process-typed#script
-    script:
     """
     cp "${infile}" "${meta.sample}.output"
     """

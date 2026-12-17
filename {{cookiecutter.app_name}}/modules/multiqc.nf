@@ -10,7 +10,7 @@ process MULTIQC {
     output:
     record(
         report: file('multiqc_report.html'),
-        data: file('multiqc_data')
+        data: file('multiqc_data'),
     )
 
     script:

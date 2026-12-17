@@ -17,11 +17,11 @@ nextflow.enable.types = true
 // ===================================================================
 
 // Import processes or subworkflows to be run in the workflow
-// Each of these is a separate .nf script saved in the modules/ and 
+// Each of these is a separate .nf script saved in the modules/ and
 // subowrkflows/ directories, respectively
 // See https://training.nextflow.io/latest/hello_nextflow/04_hello_modules/
 
-include { paramsSummaryLog; paramsHelp; validateParameters } from 'plugin/nf-schema'
+include { paramsSummaryLog ; paramsHelp ; validateParameters } from 'plugin/nf-schema'
 include { FASTQC } from './modules/fastqc'
 include { MULTIQC } from './modules/multiqc'
 
@@ -31,9 +31,9 @@ params {
     // A `?` after the type means the parameter is nullable, i.e. it can be left blank
     // Although `input` is required, we want to use nf-schema to manage parameters,
     // so we bypass Nextflow's checks
-    input: Channel<SampleSheet>? = null  // Nextflow reads this in automatically as a SampleSheet type (defined below)
-    help: Boolean                = false
-    multiqc_title: String?       = null
+    input: Channel<SampleSheet>? = null // Nextflow reads this in automatically as a SampleSheet type (defined below)
+    help: Boolean = false
+    multiqc_title: String? = null
 }
 
 // Define the samplesheet format
@@ -96,12 +96,12 @@ workflow {
     // Start by printing run information, including non-default parameters,
     // working directory, run name, etc.
     // This function is provided by the nf-schema plugin
-    log.info paramsSummaryLog()
+    log.info(paramsSummaryLog())
 
     // Show help message and exit immediately if --help is provided
-    if ( params.help ) {
+    if (params.help) {
         // Invoke the nf-schema help function and exit
-        log.info paramsHelp()
+        log.info(paramsHelp())
         exit(1, null)
     }
 
@@ -120,12 +120,13 @@ workflow {
 
     // Re-structure the samplesheet
     // Some data from the samplesheet is metadata that is better passed as a single map object
-    samplesheet = params.input
-        .map { row -> tuple(
-            row.subMap( ['sample', 'min_len', 'min_qual', 'platform', 'seq_centre'] ),
+    samplesheet = params.input.map { row ->
+        tuple(
+            row.subMap(['sample', 'min_len', 'min_qual', 'platform', 'seq_centre']),
             row.fastq_1,
-            row.fastq_2
-        ) }
+            row.fastq_2,
+        )
+    }
 
     // DEMO CODE: DELETE FOR YOUR OWN WORKFLOWS - EXAMPLE PROCESS - RUN FASTQC
     fqc_logs = FASTQC(samplesheet)
@@ -157,8 +158,7 @@ workflow {
 
     =======================================================================================
     """
-    log.info summary.replaceAll(/(^|\n)\s+/, '\n')
-
+    log.info(summary.replaceAll(/(^|\n)\s+/, '\n'))
 }
 
 output {
